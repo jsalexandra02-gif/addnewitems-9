@@ -1,0 +1,164 @@
+@font-face {
+  font-family: "AnimalCrossing";
+  src: url("./assets/FOT-RodinBokutoh Pro EB.otf") format("opentype");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fff9e5;
+  font-family: "AnimalCrossing", sans-serif;
+  color: #74664B;
+}
+
+button {
+  font-family: "AnimalCrossing", sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  max-width: 850px;
+  margin: 0 auto;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.villager-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.villager-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 24px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
+}
+
+.villager-image {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 18px;
+  background-color: #fff9e5;
+  padding: 6px;
+  flex-shrink: 0;
+}
+
+.villager-info {
+  flex: 1;
+}
+
+.villager-info h2 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  color: #74664B;
+}
+
+.villager-info ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.villager-info li {
+  margin-bottom: 0.35rem;
+  line-height: 1.4;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.button-row button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: #74664B;
+  box-shadow: 0 4px 8px rgba(116, 102, 75, 0.12);
+}
+
+.duplicate-button {
+  background-color: #f7d359;
+}
+
+.delete-button {
+  background-color: #febdc3;
+}
+
+.normal {
+  border-left: 12px solid #88c9a1;
+  background-color: #f3fbf5;
+}
+
+.peppy {
+  border-left: 12px solid #8ecfca;
+  background-color: #f1fbfa;
+}
+
+.sisterly {
+  border-left: 12px solid #febdc3;
+  background-color: #fff4f6;
+}
+
+.lazy {
+  border-left: 12px solid #7cc9c3;
+  background-color: #eefafa;
+}
+
+.smug {
+  border-left: 12px solid #f7d359;
+  background-color: #fffbea;
+}
+
+@media (max-width: 700px) {
+  .villager-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .villager-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .villager-image {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+  }
+}

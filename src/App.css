@@ -3,6 +3,8 @@
   src: url("./assets/FOT-RodinBokutoh Pro EB.otf") format("opentype");
 }
 
+/* GLOBAL */
+
 * {
   box-sizing: border-box;
 }
@@ -11,10 +13,11 @@ body {
   margin: 0;
   background-color: #fff9e5;
   font-family: "AnimalCrossing", sans-serif;
-  color: #74664B;
+  color: #74664b;
 }
 
-button {
+button,
+input {
   font-family: "AnimalCrossing", sans-serif;
 }
 
@@ -24,6 +27,8 @@ button {
   margin: 0 auto;
   padding: 2rem;
 }
+
+/* HERO */
 
 .hero {
   text-align: center;
@@ -49,6 +54,81 @@ button {
   text-align: center;
 }
 
+/* FORM */
+
+.form-section {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
+  border-left: 12px solid #f7d359;
+}
+
+.form-heading {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.villager-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+}
+
+.villager-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 1rem;
+}
+
+.villager-form input {
+  border: 2px solid #e5dcc8;
+  border-radius: 16px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+  color: #74664b;
+  background-color: #fffdf6;
+}
+
+.form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #b55353;
+  font-size: 0.95rem;
+}
+
+.form-button-row {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.submit-button,
+.reset-button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: #74664b;
+  box-shadow: 0 4px 8px rgba(116, 102, 75, 0.12);
+}
+
+.submit-button {
+  background-color: #88c9a1;
+}
+
+.reset-button {
+  background-color: #f8eebc;
+}
+
+/* GRID */
+
 .villager-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
@@ -56,6 +136,8 @@ button {
   width: 100%;
   margin-top: 2rem;
 }
+
+/* CARDS */
 
 .villager-card {
   display: flex;
@@ -65,6 +147,7 @@ button {
   padding: 1.5rem;
   border-radius: 24px;
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
+  border-left: 12px solid #e5dcc8;
 }
 
 .villager-image {
@@ -84,7 +167,7 @@ button {
 .villager-info h2 {
   margin: 0 0 0.75rem;
   font-size: 2rem;
-  color: #74664B;
+  color: #74664b;
 }
 
 .villager-info ul {
@@ -109,7 +192,7 @@ button {
   padding: 0.65rem 1rem;
   font-size: 0.95rem;
   cursor: pointer;
-  color: #74664B;
+  color: #74664b;
   box-shadow: 0 4px 8px rgba(116, 102, 75, 0.12);
 }
 
@@ -121,32 +204,75 @@ button {
   background-color: #febdc3;
 }
 
+/* PERSONALITY COLORS */
+
 .normal {
-  border-left: 12px solid #88c9a1;
+  border-left-color: #88c9a1;
   background-color: #f3fbf5;
 }
 
 .peppy {
-  border-left: 12px solid #8ecfca;
+  border-left-color: #8ecfca;
   background-color: #f1fbfa;
 }
 
 .sisterly {
-  border-left: 12px solid #febdc3;
+  border-left-color: #febdc3;
   background-color: #fff4f6;
 }
 
 .lazy {
-  border-left: 12px solid #7cc9c3;
+  border-left-color: #7cc9c3;
   background-color: #eefafa;
 }
 
 .smug {
-  border-left: 12px solid #f7d359;
+  border-left-color: #f7d359;
   background-color: #fffbea;
 }
 
+/* RESETTI FOOTER BUTTON */
+
+.reset-all-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+}
+
+.reset-all-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  background-color: #f7d359;
+  border: none;
+  border-radius: 999px;
+
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+
+  color: #74664b;
+  font-size: 0.8rem;
+
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+
+  opacity: 0.85; /* softer = more footer vibe */
+}
+
+.reset-all-button img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 700px) {
+  .villager-form {
+    grid-template-columns: 1fr;
+  }
+
   .villager-grid {
     grid-template-columns: 1fr;
   }

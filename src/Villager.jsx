@@ -1,33 +1,37 @@
 function Villager(props) {
   const { villager, onDelete, onDuplicate } = props
-  const personalityClass = villager.personality.toLowerCase()
+  const personalityClass = villager.personality
+    ? villager.personality.toLowerCase()
+    : ""
 
   return (
     <article className={`villager-card ${personalityClass}`}>
-      <img
-        src={villager.image}
-        alt={villager.name}
-        className="villager-image"
-      />
+      {villager.image && (
+        <img
+          src={villager.image}
+          alt={villager.name}
+          className="villager-image"
+        />
+      )}
 
       <div className="villager-info">
-        <h2>{villager.name}</h2>
+        <h2>{villager.name || "New Villager"}</h2>
 
         <ul>
           <li>
-            <strong>Personality:</strong> {villager.personality}
+            <strong>Personality:</strong> {villager.personality || "N/A"}
           </li>
           <li>
-            <strong>Species:</strong> {villager.species}
+            <strong>Species:</strong> {villager.species || "N/A"}
           </li>
           <li>
-            <strong>Birthday:</strong> {villager.birthday}
+            <strong>Birthday:</strong> {villager.birthday || "N/A"}
           </li>
           <li>
-            <strong>Catchphrase:</strong> "{villager.catchphrase}"
+            <strong>Catchphrase:</strong> "{villager.catchphrase || "N/A"}"
           </li>
           <li>
-            <strong>Hobby:</strong> {villager.hobby}
+            <strong>Hobby:</strong> {villager.hobby || "N/A"}
           </li>
         </ul>
 

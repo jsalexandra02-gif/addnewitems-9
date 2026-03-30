@@ -1,7 +1,10 @@
 import { useState } from "react"
 import "./App.css"
 import Villager from "./Villager"
+import NewVillagerForm from "./NewVillagerForm"
+
 import logo from "./assets/acnhvillagerhunting.png"
+import resettiImg from "./assets/Resetti.png"
 
 import anicottiImg from "./acnhvillagers/Anicotti.png"
 import cherryImg from "./acnhvillagers/Cherry.png"
@@ -120,37 +123,55 @@ function App() {
 
   const [villagers, setVillagers] = useState(initialVillagers)
 
-  function deleteVillager(idToDelete) {
-    const updatedVillagers = villagers.filter(
-      (villager) => villager.id !== idToDelete
-    )
-    setVillagers(updatedVillagers)
+  function deleteVillager(id) {
+    setVillagers(villagers.filter((v) => v.id !== id))
   }
 
-  function duplicateVillager(idToDuplicate) {
-    const villagerToCopy = villagers.find(
-      (villager) => villager.id === idToDuplicate
-    )
+  function duplicateVillager(id) {
+    const found = villagers.find((v) => v.id === id)
+    if (!found) return
 
-    if (!villagerToCopy) return
-
-    const duplicatedVillager = {
-      ...villagerToCopy,
+    const copy = {
+      ...found,
       id: Date.now() + Math.random(),
     }
 
-    setVillagers([...villagers, duplicatedVillager])
+    setVillagers([...villagers, copy])
+  }
+
+  function addVillager(newVillager) {
+    const villagerToAdd = {
+      ...newVillager,
+      id: Date.now() + Math.random(),
+      image: newVillager.image || tangyImg,
+    }
+
+    setVillagers([...villagers, villagerToAdd])
+  }
+
+  function resetAllVillagers() {
+    const confirmReset = window.confirm(
+      "Resetti is watching… This will restart your villager hunt. Are you REALLY sure?"
+    )
+
+    if (confirmReset) {
+      setVillagers(initialVillagers)
+    }
   }
 
   return (
     <div className="app">
       <header className="hero">
-        <img src={logo} alt="Villager Hunting logo" className="logo" />
+        <img src={logo} alt="Villager Hunting" className="logo" />
         <p className="subtitle">
           A current list of villagers to find on my island and ones I hope will
           live there eventually.
         </p>
       </header>
+
+
+
+      <NewVillagerForm onAddVillager={addVillager} />
 
       <section className="villager-grid">
         {villagers.map((villager) => (
@@ -162,7 +183,17 @@ function App() {
           />
         ))}
       </section>
+
+          {/* RESETTI BUTTON */}
+      <div className="reset-all-container">
+        <button className="reset-all-button" onClick={resetAllVillagers}>
+          <img src={resettiImg} alt="Reset villagers" />
+          <span>Restart Villager Hunt</span>
+        </button>
+      </div>
     </div>
+
+    
   )
 }
 
